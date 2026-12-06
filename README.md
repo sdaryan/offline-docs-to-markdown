@@ -25,13 +25,40 @@ For text-based work in Claude, Gemini, Codex, Grok or DeepSeek, try converting a
 | Local HTML (`.html`, `.htm`) and EPUB | Readable text and document structure rather than the original page layout. |
 | Plain text (`.txt`) and Jupyter notebooks (`.ipynb`) | Text and notebook content. Notebook code is not executed. |
 
-## How to use it
 
-1. Download `MarkItDown-Offline-Win64-v3.zip` from **Releases** and choose **Extract All**. Keep `Convert.exe` beside the `runtime` folder.
-2. Double-click `Convert.exe`. In the file picker, browse to one local document, select it and click **Open**. Alternatively, drop one document onto `Convert.exe`.
-3. When conversion finishes, a dialog shows the full path of the saved file, not a preview. Open that `.md` file in a text editor from the folder containing the original. For example, `report.pptx` produces `report.md`. If it already exists, the program creates `report (1).md` instead. The input folder must be writable.
+## Format guide: which file should I choose?
 
-Markdown preserves content, not pixel-perfect layout. Check reading order on slides with overlapping shapes or several columns. The PPTX conversion path was tested on a real presentation; the Windows executable was not run in the packaging environment.
+These fictional examples illustrate what to look for in the output; they are not test results. The `.md` file takes the input filename without its extension.
+
+| Example input → output | Useful content | What to check |
+| --- | --- | --- |
+| `handbook.pdf` → `handbook.md` | Search the text of a policy without copying each page. | Try selecting a sentence in the PDF first. Image-only pages need OCR; check the reading order of columns. |
+| `minutes.docx` → `minutes.md` | Reuse meeting headings, action lists and a table of owners. | Compare the table to the original, especially merged cells. Old `.doc` is not accepted. |
+| `training.pptx` → `training.md` | Read one section per slide, with text and tables. | Pictures and speaker notes are omitted. Check multi-column slides; chart values are tabulated only when matched to labels. |
+| `budget.xlsx` → `budget.md` | Read the Income and Expenses sheets as tables. | Markdown is a snapshot, not a calculator. Keep the workbook to change formulas. |
+| `stock-archive.xls` → `stock-archive.md` | Extract an old inventory sheet without resaving it as XLSX. | Compare identifiers and quantities; display formatting is not a reliable part of the data. |
+| `orders.csv` → `orders.md` | Read order IDs and quantities in rows and columns. | Check that fields containing commas are correctly quoted in the source. |
+| `faq.html` → `faq.md` | Turn a saved FAQ into headings, links and answers. | Select a local file, not a web address. Content loaded only by a script may be absent. |
+| `manual.htm` → `manual.md` | Extract the text of an older, locally saved help page. | `.htm` is another HTML extension; the browser's visual design is not reproduced. |
+| `notes.txt` → `notes.md` | Put plain meeting notes in the same workflow as other documents. | Plain lines remain text; do not expect a summary or newly invented headings. |
+| `field-guide.epub` → `field-guide.md` | Search chapter text in a single document. | Compare chapter order; reader-specific pagination will not carry over. |
+| `analysis.ipynb` → `analysis.md` | Read notebook explanations followed by code blocks without running a kernel. | The converter reads cell source; do not rely on saved plots or cell outputs. |
+
+## Download and first run on Windows x64
+
+1. Open the project's [Releases page](https://github.com/sdaryan/offline-docs-to-markdown/releases), select **v3**, and expand **Assets**. Download `MarkItDown-Offline-Win64-v3.zip`, **not** GitHub's automatically generated **Source code (zip)**. If the named asset is missing, the portable build is not available there yet.
+2. In File Explorer, right-click the downloaded ZIP, choose **Extract All**, and open the extracted folder. Find `Convert.exe` and its sibling `runtime` folder. Do not run the program inside the ZIP or copy just the executable. To use it on a disconnected machine, transfer the whole package using your approved process.
+3. For a first run, save a harmless text file as `hello.txt` in a writable local folder. Double-click `Convert.exe`, browse to `hello.txt`, select it and click **Open**. Alternatively, drag one document from File Explorer onto `Convert.exe`. There is no upload button or URL field.
+4. Wait for the completion dialog. It displays the **full output path**, not a preview. For example, `C:\Docs\hello.txt` produces `C:\Docs\hello.md`, even if the program lives elsewhere. Open it with **Open with → Notepad** for plain text, or use a Markdown viewer for formatted tables and headings.
+5. Select another document by launching the program again. Existing output is not overwritten: the next run creates `hello (1).md`, then `hello (2).md`.
+
+**If conversion fails:** If `Convert.exe` is missing, check which ZIP you downloaded. If `runtime` is missing, extract the entire release again. For a write error, move a copy of the input to a writable local folder. For an empty PDF result, check whether the page is an image. Changing a file's extension does not convert its contents. If Windows blocks execution, follow your organization's security procedures rather than disabling protection.
+
+## Privacy and feedback
+
+Local conversion avoids disclosing documents to an online converter. The launcher accepts local files, disables MarkItDown plugins and blocks common network and process-launch operations during conversion. These measures are not a sandbox or a guarantee that an untrusted document is safe. Use trusted inputs, keep Windows protection enabled and avoid cloud-synced folders when the output must stay on the device. The `.md` contains readable text; protect it like the original.
+
+**Help improve the next release:** [Report a conversion or startup problem](https://github.com/sdaryan/offline-docs-to-markdown/issues). Include the release, Windows version, input extension, expected result and actual result. For example: “In an XLSX inventory sheet, column B loses the leading zero in an item ID.” A tiny invented example is preferable to a private document. The PPTX path was tested on a real presentation; the packaged Windows executable was not run in the packaging environment.
 
 ## Where the code comes from
 
